@@ -11,7 +11,8 @@ test("required public assets exist and are non-empty", () => {
     "public/images/manasvi-portrait.jpg",
     "public/resume.pdf",
     "public/images/projects/careercopilot-bi.png",
-    "public/images/projects/ecommerce-bi.png"
+    "public/images/projects/ecommerce-bi.png",
+    "public/images/projects/vidscope-ai.png"
   ];
   for (const rel of requiredAssets) {
     const abs = path.join(root, rel);
@@ -24,8 +25,22 @@ test("required public assets exist and are non-empty", () => {
 test("project data has unique slugs, verified GitHub URLs, and excludes duplicate/practice repos", () => {
   const projectsSrc = fs.readFileSync(path.join(root, "src/data/projects.ts"), "utf8");
   const slugMatches = [...projectsSrc.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(slugMatches.length, 7, "Expected 7 curated projects");
+  assert.equal(slugMatches.length, 9, "Expected 9 curated projects");
   assert.equal(new Set(slugMatches).size, slugMatches.length, "Project slugs must be unique");
+
+  for (const requiredSlug of [
+    "vidscope-ai",
+    "orbit-ai",
+    "problempilot-ai",
+    "swasthya-ai",
+    "medimind-ai",
+    "careercopilot-ai-2",
+    "youtube-rag-assistant",
+    "ecommerce-profit-analysis",
+    "careercopilot-bi"
+  ]) {
+    assert.ok(slugMatches.includes(requiredSlug), `Missing expected project slug: ${requiredSlug}`);
+  }
 
   const repoMatches = [...projectsSrc.matchAll(/repoName:\s*"([^"]+)"/g)].map((m) => m[1]);
   for (const excluded of [
