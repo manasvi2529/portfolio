@@ -23,12 +23,148 @@ export interface ProjectItem {
   liveDemoNote?: string;
   screenshotPath?: string;
   screenshotAlt?: string;
-  previewType: "problempilot" | "swasthya" | "medimind" | "careercopilot2" | "youtuberag" | "bi-image";
+  screenshotLabel?: string;
+  screenshotBadge?: string;
+  previewType:
+    | "problempilot"
+    | "swasthya"
+    | "medimind"
+    | "careercopilot2"
+    | "youtuberag"
+    | "vidscope"
+    | "orbit"
+    | "screenshot"
+    | "bi-image";
   pipelineSteps: string[];
   fallbackUpdatedAt: string;
 }
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    slug: "vidscope-ai",
+    repoName: "vidscope-ai",
+    title: "VidScope AI",
+    subtitle: "Multi-Video AI Research Platform with Hybrid Retrieval & Knowledge Graphs",
+    category: "AI & Voice / RAG",
+    featured: true,
+    statusBadge: "Streamlit App · Neon pgvector",
+    shortDescription:
+      "Multi-video AI research platform using RAG, hybrid FTS + pgvector retrieval, evidence-grounded answers with strict timestamped citations, contradiction detection, and knowledge graphs.",
+    problemStatement:
+      "Conventional single-document RAG pipelines strip timestamps and source URLs, mix unrelated video workspaces, and fail on short subtitle cues or cross-creator contradictions.",
+    solutionSummary:
+      "Built a Streamlit and Neon PostgreSQL 18 + pgvector platform that ingests timestamped YouTube transcripts, runs relaxed FTS + cosine HNSW Reciprocal Rank Fusion retrieval, enforces E1..En database citation provenance, and persists workspace-scoped knowledge graphs and evaluation benchmarks.",
+    implementationDetails: [
+      "Implemented workspace-isolated transcript ingestion (YouTube URL parsing plus .srt/.vtt/.txt/.json upload fallback) backed by Neon PostgreSQL 18, SQLAlchemy 2.0, and Alembic migrations (0001–0004).",
+      "Built hybrid multi-video retrieval pairing 1536d L2-normalized gemini-embedding-001 pgvector HNSW search with relaxed quorum/IDF/bigram PostgreSQL GIN FTS and Reciprocal Rank Fusion (fuse_rrf) + SQL ROW_NUMBER() batching.",
+      "Developed provenance-locked Q&A (CitationValidator, SufficiencyEvaluator, ContradictionDetector) plus normalized knowledge graph tables and Markdown/XSS-escaped HTML Research Studio brief export.",
+      "Created an offline-deterministic evaluation runner over SHA-256 checksummed v1.1.0/v2.0.0 gold datasets, raising vidscope_gold_v1 Keyword MRR from 0.0000 to 0.8472 and achieving 0.8039 Hybrid MRR on vidscope_gold_v2, backed by 240 non-integration pytest tests."
+    ],
+    challengesAndTradeoffs: [
+      "Respects Gemini Free Tier embedding and generation limits (100 RPM / 1,000 RPD) via resumable backfill and LRU query embedding caching.",
+      "Handles hosted datacenter YouTube caption blocks (RequestBlocked) by supporting clean .srt/.vtt/.txt/.json transcript uploads."
+    ],
+    features: [
+      "Evidence Trail lineage (Video -> Transcript Segment -> Claim -> Evidence -> Finding)",
+      "Hybrid pgvector HNSW + PostgreSQL GIN full-text search with RRF",
+      "Evidence-grounded Q&A with strict E1..En citation checks & abstention",
+      "Contradiction analysis & workspace-isolated Knowledge Map",
+      "Research Studio briefs with Markdown & XSS-safe HTML export",
+      "Deterministic v1.1.0 / v2.0.0 RAG Evaluation Center"
+    ],
+    technologies: [
+      "Python",
+      "Streamlit",
+      "PostgreSQL",
+      "pgvector",
+      "SQLAlchemy",
+      "Alembic",
+      "Google Gemini API",
+      "Pydantic",
+      "Docker"
+    ],
+    primaryLanguage: "Python",
+    repoUrl: "https://github.com/manasvi2529/vidscope-ai",
+    liveDemoUrl: "https://vidscope-ai-8okwgdhhtnaztdshbappjhh.streamlit.app/",
+    liveDemoLabel: "Open Streamlit App",
+    liveDemoNote:
+      "Hosted on Streamlit Community Cloud with Neon PostgreSQL + pgvector and Gemini API (supports .srt/.vtt/.txt/.json upload fallback).",
+    screenshotPath: "/images/projects/vidscope-ai.png",
+    screenshotAlt:
+      "VidScope AI Intelligence Home workspace showing pgvector segment indexing, Evidence Explorer, Knowledge Map, and Research Studio",
+    screenshotLabel: "Live Workspace Capture",
+    screenshotBadge: "Neon pgvector + Streamlit",
+    previewType: "screenshot",
+    pipelineSteps: [
+      "YouTube / Upload",
+      "Neon pgvector",
+      "Hybrid RRF",
+      "Cited Q&A",
+      "Knowledge Graph"
+    ],
+    fallbackUpdatedAt: "2026-12-15T18:03:38Z"
+  },
+  {
+    slug: "orbit-ai",
+    repoName: "orbit-ai",
+    title: "Orbit AI",
+    subtitle: "Workflow Intelligence & Autonomous Multi-Agent Execution Platform",
+    category: "Full-Stack & AI",
+    featured: true,
+    statusBadge: "Full-Stack · Locally Verified",
+    shortDescription:
+      "Workflow intelligence platform converting objectives into validated task DAGs, executing tasks via specialized agents and sandboxed tools with distributed Celery/Redis dispatch, human approvals, reliability scoring, and Markdown/PDF reports.",
+    problemStatement:
+      "Multi-step AI workflows often fail silently without DAG validation, durable task dispatch, lease recovery, human approval checkpoints, or verifiable claim-to-evidence reliability checks.",
+    solutionSummary:
+      "Built a FastAPI and Next.js App Router (React Flow + Recharts) platform that compiles goals into Pydantic-validated task DAGs, executes tasks across specialized agents and sandboxed tools via local or Redis/Celery workers, enforces approvals, and generates evidence-linked Markdown/PDF reports.",
+    implementationDetails: [
+      "Built a Next.js 15 App Router + TypeScript + React Flow + Recharts frontend (18 routes) paired with a FastAPI (/api/v1) backend, SQLAlchemy + Alembic migrations (0001–0006), and Argon2 + JWT workspace-isolated auth.",
+      "Implemented specialized agents (PlannerAgent, ResearchAgent, AnalystAgent, ExecutorAgent, WriterAgent, VerificationAgent) with SSRF-hardened web_research, path-scoped file_analysis, AST-bounded python_calc, read-only db_query, and ApprovalRequest gates.",
+      "Engineered distributed execution via DurableDispatcher transactional outbox, atomic ExecutionLease ownership, RecoveryService, Redis Pub/Sub event streaming, and fpdf2 Markdown/PDF Report Studio.",
+      "Added deterministic reliability scoring (orbit-quality-v1.0), ClaimEvidenceLink attribution, ContradictionDetector, FailureDiagnosisEngine, AdaptiveReplanningEngine, and verified 63 backend unit tests + 11 Playwright Chromium E2E specs."
+    ],
+    challengesAndTradeoffs: [
+      "Local Windows validation runs with ORBIT_EXECUTION_BACKEND=local and SQLite; live Neon PostgreSQL, managed Redis, and Linux Celery worker execution are prepared in Docker/CI for cloud staging.",
+      "When LLM_PROVIDER=demo or WEB_RESEARCH_MODE=demo, generated plans and sample research fixtures are explicitly marked as deterministic demonstration data."
+    ],
+    features: [
+      "Validated task DAG planning with interactive React Flow builder",
+      "Specialized multi-agent execution & SSRF/AST-hardened tool sandbox",
+      "Durable transactional outbox & Redis/Celery lease recovery",
+      "Human ApprovalRequest checkpoints & WebSocket/PubSub event hub",
+      "Deterministic reliability scoring, contradiction detection & adaptive replanning",
+      "Evidence-backed Markdown & PDF Report Studio + Analytics Center"
+    ],
+    technologies: [
+      "Python",
+      "FastAPI",
+      "Next.js",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis",
+      "Celery",
+      "SQLAlchemy",
+      "Playwright",
+      "Docker"
+    ],
+    primaryLanguage: "Python",
+    repoUrl: "https://github.com/manasvi2529/orbit-ai",
+    liveDemoUrl: null,
+    liveDemoNote:
+      "Locally verified repository (remote https://github.com/manasvi2529/orbit-ai.git is private or pending public push; cloud staging deployment is not yet live).",
+    // TODO: Drop public/images/projects/orbit-ai.png and set screenshotPath + previewType: "screenshot" when a UI capture is available.
+    previewType: "orbit",
+    pipelineSteps: [
+      "Objective -> DAG",
+      "Agent Sandbox",
+      "Outbox / Celery",
+      "Approval Gate",
+      "Verify & Report"
+    ],
+    fallbackUpdatedAt: "2026-12-19T05:37:22Z"
+  },
   {
     slug: "problempilot-ai",
     repoName: "ProblemPilot2.0",

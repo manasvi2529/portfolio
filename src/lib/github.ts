@@ -25,6 +25,18 @@ export interface GitHubPortfolioSnapshot {
 
 const FALLBACK_REPOS: GitHubRepoSummary[] = [
   {
+    name: "vidscope-ai",
+    description:
+      "Multi-video AI research platform using RAG, hybrid retrieval, evidence-grounded answers and knowledge graphs.",
+    language: "Python",
+    htmlUrl: "https://github.com/manasvi2529/vidscope-ai",
+    homepage: "https://vidscope-ai-8okwgdhhtnaztdshbappjhh.streamlit.app/",
+    pushedAt: "2026-12-15T17:52:43Z",
+    updatedAt: "2026-12-15T18:03:38Z",
+    topics: [],
+    fork: false
+  },
+  {
     name: "ProblemPilot2.0",
     description: "AI-powered problem discovery and project generation platform.",
     language: "Python",
@@ -179,7 +191,7 @@ export async function getGitHubSnapshot(): Promise<GitHubPortfolioSnapshot> {
     );
 
     if (!res.ok) {
-      return buildSnapshot(FALLBACK_REPOS, "fallback", 11);
+      return buildSnapshot(FALLBACK_REPOS, "fallback", 13);
     }
 
     const raw = (await res.json()) as Array<{
@@ -195,7 +207,7 @@ export async function getGitHubSnapshot(): Promise<GitHubPortfolioSnapshot> {
     }>;
 
     if (!Array.isArray(raw) || raw.length === 0) {
-      return buildSnapshot(FALLBACK_REPOS, "fallback", 11);
+      return buildSnapshot(FALLBACK_REPOS, "fallback", 13);
     }
 
     const mapped: GitHubRepoSummary[] = raw.map((r) => ({
@@ -212,7 +224,7 @@ export async function getGitHubSnapshot(): Promise<GitHubPortfolioSnapshot> {
 
     return buildSnapshot(mapped, "live", mapped.filter((r) => !r.fork).length);
   } catch {
-    return buildSnapshot(FALLBACK_REPOS, "fallback", 11);
+    return buildSnapshot(FALLBACK_REPOS, "fallback", 13);
   }
 }
 
